@@ -1,0 +1,25 @@
+# Terraform state and local junk
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# LocalStack data
+localstack-data/
+.volume/
+
+# Python (Checkov runs, tooling)
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS and editors
+.DS_Store
+.idea/
+*.swp
