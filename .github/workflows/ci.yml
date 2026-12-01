@@ -68,7 +68,13 @@ jobs:
         run: |
           set -e
           mkdir -p "$TF_PLUGIN_CACHE_DIR"
-          for dir in $(find labs modules -name '*.tftest.hcl' -not -path '*/.terraform/*' -exec dirname {} \; | sort -u); do
-            echo "=== $dir ==="
+          # Test files live in a tests/ subdir; terraform test must run
+          # from the lab root that owns them, not from tests/ itself —
+          # from tests/, the module source ../../modules/vpc resolves
+          # to labs/modules/vpc, which does not exist.
+          for testfile in $(find labs modules -name '*.tftest.hcl' -not -path '*/.terraform/*' | sort -u); do
+            dir=$(dirname "$testfile")
+            case "$dir" in */tests) dir=${dir%/tests};; esac
+            echo "=== $dir ($testfile) ==="
             (cd "$dir" && terraform init -backend=false -input=false >/dev/null && terraform test)
           done
