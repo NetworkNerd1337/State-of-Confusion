@@ -1,0 +1,94 @@
+# Terraform Plan — the pipeline Lab 05 teaches.
+#
+# This file is the lab's answer: copy it into your fork's
+# .github/workflows/ directory to get plan-on-PR for this lab.
+#
+# It does NOT apply anything. A plan that fails the gates never reaches
+# a human, and a plan that passes them still waits for a person to run
+# the apply. That is the whole point of Lab 05.
+#
+# Before this runs, add your LocalStack auth token as a repository
+# secret named LOCALSTACK_AUTH_TOKEN (Settings → Secrets and variables →
+# Actions). The plan step starts LocalStack as a service container and
+# plans against it.
+
+name: Terraform Plan
+
+on:
+  pull_request:
+    paths:
+      - "labs/05-testing-and-safety/**"
+      - "modules/**"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+
+    services:
+      localstack:
+        image: localstack/localstack:2026.11.1
+        env:
+          LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
+          SERVICES: s3,ec2,iam,dynamodb,sts
+        ports:
+          - 4566:4566
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+
+      - name: Wait for LocalStack
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:4566/_localstack/health >/dev/null 2>&1; then
+              echo "LocalStack is ready."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "LocalStack did not become ready in time."
+          exit 1
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+        working-directory: labs/05-testing-and-safety
+
+      - name: Initialise
+        run: terraform init -backend=false
+        working-directory: labs/05-testing-and-safety
+
+      - name: Validate
+        run: terraform validate
+        working-directory: labs/05-testing-and-safety
+
+      - name: Run Terraform tests
+        run: terraform test
+        working-directory: labs/05-testing-and-safety
+
+      - name: Scan with Checkov
+        run: |
+          pip install checkov==3.4.12
+          checkov -d . --framework terraform --quiet \
+            --skip-check CKV_AWS_144,CKV_AWS_18,CKV2_AWS_61,CKV2_AWS_62,CKV_AWS_260,CKV_AWS_382,CKV2_AWS_12,CKV2_AWS_11,CKV2_AWS_5,CKV_AWS_130
+        working-directory: labs/05-testing-and-safety
+        # Every skipped check is an accepted risk, documented in the lab
+        # README: replication and lifecycle for a lab bucket, access
+        # logging with no log bucket, event notifications with no
+        # subscriber, the web security group's intentional public ingress
+        # and egress, the LocalStack default security group, flow logs
+        # with no destination in the mock, an unattached security group
+        # with no instances yet, and public IP assignment on public
+        # subnets by design.
+
+      - name: Plan
+        run: terraform plan -no-color
+        working-directory: labs/05-testing-and-safety
+        env:
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          AWS_DEFAULT_REGION: us-east-1
