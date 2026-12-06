@@ -1,20 +1,16 @@
 # Lab 02: Variables and Modules
 
-## Objective
+Turn Lab 01's hand-built bucket into a reusable module, then call it twice (one bucket for data, one for logs) with different inputs. Variables, outputs, locals and `.tfvars` files come along for the ride.
 
-Turn Lab 01's hand-built bucket into a reusable module, then call it twice (one bucket for data, one for logs) with different inputs. Learn variables, outputs, locals, and `.tfvars` files along the way.
+Here's the list:
 
-## What you will learn
-
-- The four variable types you will actually use: string, bool, map, list
-- Input validation: rejecting a bad value before Terraform touches the cloud
-- `locals`: values computed once and shared everywhere
+- The four variable types you'll actually use: string, bool, map, list
+- Input validation, which rejects a bad value before Terraform touches the cloud
+- `locals`, values computed once and shared everywhere
 - Modules: a directory of `.tf` files with inputs and outputs, called like a function
-- `.tfvars` files: values that live outside the code
+- `.tfvars` files, for values that live outside the code
 
-## Prerequisites
-
-- Lab 01 done: you have applied and destroyed a bucket, and you know what state is
+Start from a finished Lab 01. You should have applied and destroyed a bucket, and know what state is.
 
 ## Why modules
 
@@ -112,7 +108,7 @@ terraform destroy
 - `terraform plan -var='environment=banana'` fails validation before any plan
 - `terraform destroy` removes both buckets
 
-## Check your work
+## Before you move on
 
 - [ ] You can explain the difference between a variable, a local, and an output
 - [ ] You can say why the module has no provider block

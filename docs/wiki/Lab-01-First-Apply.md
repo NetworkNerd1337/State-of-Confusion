@@ -2,11 +2,7 @@
 
 Create your first real resource with Terraform: one S3 bucket in LocalStack. Then read the state file and see exactly what Terraform recorded.
 
-> **Purpose:** learn the loop: init, plan, apply, destroy, on the smallest useful thing.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 30 minutes | Novice | [Lab 00: Setup](Lab-00-Setup) |
+Half an hour, novice level, right after [Lab 00: Setup](Lab-00-Setup). You learn the loop (init, plan, apply, destroy) on the smallest useful thing.
 
 ## The loop
 
@@ -28,7 +24,7 @@ Two rules for the whole series:
 - **State is the source of truth for Terraform.** The files say what you want; the state says what exists.
 - **Never hand-edit the state file.** Lab 06 shows the safe ways to fix it.
 
-## Gotchas
+## Common snags
 
 - **Bucket names are globally unique on real AWS.** In LocalStack any name works, but keep the habit: the lab's validation block rejects names that would fail on real AWS.
 - **A plan you did not read is a change you did not approve.** The lab makes you read it before every apply, and that habit is the point.

@@ -2,11 +2,7 @@
 
 Learn the three skills that separate a solo Terraform user from a team: versioning modules so a change cannot silently break every caller, renaming resources without destroying them, and repairing state when it breaks, on purpose, in a lab, before it happens on a Friday.
 
-> **Purpose:** practise the recovery while it is still a drill.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 hour | Intermediate | [Lab 05: Testing and Safety](Lab-05-Testing-and-Safety) |
+An hour, intermediate level, after [Lab 05: Testing and Safety](Lab-05-Testing-and-Safety). Practice the recovery while it's still a drill.
 
 ## Renames destroy data: unless you say otherwise
 

@@ -2,12 +2,6 @@
 
 How this wiki works, how it looks, and how to add a page.
 
-> **Purpose:** keep the wiki a mirror of the repo, never a second source of truth.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 5 minutes | Novice | Nothing |
-
 ## How publishing works
 
 The source of truth is `docs/wiki/` in the repository. The file `.github/workflows/wiki.yml` publishes those pages to the GitHub wiki on every push to `main` (and can be run by hand with **Run workflow**). The workflow clones the wiki's git repository, syncs `docs/wiki/` into it, and pushes, but only when something actually changed.

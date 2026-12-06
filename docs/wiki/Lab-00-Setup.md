@@ -2,11 +2,7 @@
 
 Install the toolchain and prove your machine is ready: Terraform, Docker, the AWS CLI, Git, and a free LocalStack account.
 
-> **Purpose:** never debug a lab before you have proven the tools work.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 30 minutes | Novice | Nothing |
+About 30 minutes, novice level, and nothing needed first. Prove the tools work before you ever debug a lab.
 
 ## What you install, and why
 
@@ -32,7 +28,7 @@ Terraform is the only tool that is new to most learners. The rest you may alread
 
 The full steps, with the install commands and the expected output, are in the [lab README](https://github.com/NetworkNerd1337/State-of-Confusion/blob/main/labs/00-setup/README.md).
 
-## Gotchas
+## Things that bite
 
 - **Docker permission errors on Linux** mean your user is not in the `docker` group. Add yourself and log back in; do not run Docker as root for these labs.
 - **"LocalStack starts but nothing answers"** usually means the auth token is missing or wrong. Check `docker logs localstack` first.

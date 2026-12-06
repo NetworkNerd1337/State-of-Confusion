@@ -2,12 +2,6 @@
 
 Where State of Confusion goes next. Everything here is planned, not promised.
 
-> **Purpose:** the future of the series, in one place.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 5 minutes | Novice | Nothing |
-
 ## Planned
 
 - **Real AWS free-tier track**: the same labs, pointed at a real AWS account inside the free tier, with a cost guardrail chapter (budgets, alarms, and how to tear everything down so the bill stays at zero). The LocalStack labs stay exactly as they are; the track is an add-on, not a replacement.

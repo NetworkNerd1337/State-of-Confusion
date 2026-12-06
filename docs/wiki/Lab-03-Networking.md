@@ -2,11 +2,7 @@
 
 Build the reference cloud's network with one module call: a VPC, two availability zones, public and private subnets, an internet gateway, and a security group.
 
-> **Purpose:** the network you know from Breaking Prod, declared in code.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 45 minutes | Novice | [Lab 02: Variables and Modules](Lab-02-Variables-and-Modules) |
+About 45 minutes, novice level, after [Lab 02: Variables and Modules](Lab-02-Variables-and-Modules). It's the network you know from Breaking Prod, declared in code.
 
 ## The network
 

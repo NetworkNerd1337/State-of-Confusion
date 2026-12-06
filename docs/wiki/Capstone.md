@@ -2,11 +2,7 @@
 
 Build a full environment from scratch with the series' modules (VPC, two S3 buckets, a DynamoDB table, an IAM role) on the remote backend from Lab 04. Then break the state on purpose, twice, and recover it both times.
 
-> **Purpose:** if you can do this calmly, you are ready to run Terraform for a team.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 to 2 hours | Intermediate | [Lab 06: Teams and Scale](Lab-06-Teams-and-Scale) |
+Plan on 1 to 2 hours, intermediate level, with [Lab 06: Teams and Scale](Lab-06-Teams-and-Scale) behind you. If you can do this calmly, you're ready to run Terraform for a team.
 
 ## The environment
 

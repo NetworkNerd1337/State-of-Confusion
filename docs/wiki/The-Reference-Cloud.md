@@ -2,11 +2,7 @@
 
 The one cloud every lab builds. A mock AWS cloud on your laptop (LocalStack emulating the AWS APIs) with one network, a state bucket, and an app environment built on top.
 
-> **Purpose:** know exactly what you are building before you build it.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 15 minutes | Novice | Nothing |
+A 15 minute read with no prerequisites. Know exactly what you're building before you build it.
 
 ## Diagram
 

@@ -1,19 +1,10 @@
 # Lab 03: Networking
 
-## Objective
+Build the reference cloud's network with one module call: a VPC, two availability zones, public and private subnets, an internet gateway and a security group. If you did Breaking Prod the addressing will look familiar. The difference is that this time it's declared in code.
 
-Build the reference cloud's network with one module call: a VPC, two availability zones, public and private subnets, an internet gateway, and a security group. If you did Breaking Prod, the addressing will look familiar; the difference is that this time it is declared in code.
+You'll pin down what a VPC, a subnet, a route table and a security group actually are, how CIDR blocks carve a network into pieces, and how `for_each` turns one resource block into many resources. You'll also hit the limit of a mock cloud: what LocalStack emulates and what it only records.
 
-## What you will learn
-
-- What a VPC, a subnet, a route table, and a security group actually are
-- How CIDR blocks carve a network into pieces
-- How `for_each` turns one resource block into many resources
-- The limit of a mock cloud: what LocalStack emulates and what it only records
-
-## Prerequisites
-
-- Lab 02 done: you can call a module and explain what its inputs and outputs do
+You should be able to call a module and explain its inputs and outputs (Lab 02).
 
 ## The network
 
@@ -97,7 +88,7 @@ terraform destroy
 - `describe-subnets` shows all four subnets in the right zones with the right CIDRs
 - `terraform destroy` removes the whole network
 
-## Check your work
+## How to tell you're done
 
 - [ ] You can explain what a VPC, a subnet, a route table, and a security group each do
 - [ ] You can say why two availability zones matter

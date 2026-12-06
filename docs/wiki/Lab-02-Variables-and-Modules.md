@@ -2,11 +2,7 @@
 
 Turn Lab 01's hand-built bucket into a reusable module, then call it twice (one bucket for data, one for logs) with different inputs.
 
-> **Purpose:** stop copying code; start calling it.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 45 minutes | Novice | [Lab 01: First Apply](Lab-01-First-Apply) |
+About 45 minutes, novice level, after [Lab 01: First Apply](Lab-01-First-Apply). This is where you stop copying code and start calling it.
 
 ## The three kinds of values
 

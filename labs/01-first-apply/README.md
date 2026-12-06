@@ -1,19 +1,10 @@
 # Lab 01: First Apply
 
-## Objective
-
 Create your first real resource with Terraform: one S3 bucket in LocalStack. Then read the state file and see exactly what Terraform recorded about it.
 
-## What you will learn
+This is where the Terraform workflow (`init`, `plan`, `apply`, `destroy`) stops being a list of words. You'll see what a resource block is and how it maps to a real API call, what the state file is, where it lives and what it records, and how to read a plan before you trust it.
 
-- The Terraform workflow: `init`, `plan`, `apply`, `destroy`
-- What a resource block is and how it maps to a real API call
-- What the state file is, where it lives, and what it records
-- How to read a plan before you trust it
-
-## Prerequisites
-
-- Lab 00 done: `check-env.sh` reports 10 passes and LocalStack is running
+Lab 00 has to be done: `check-env.sh` reports 10 passes and LocalStack is running.
 
 ## What Terraform does
 
@@ -145,7 +136,7 @@ Type `yes`. Terraform deletes the bucket and the versioning, and empties the sta
 
 Destroying is a skill, not an afterthought. Every lab ends with a destroy step, and the capstone ends with one too, because a lab that leaves resources behind teaches the wrong habit.
 
-## Expected output
+## Sample output
 
 - `terraform plan` shows 2 to add, 0 to change, 0 to destroy
 - `terraform apply` ends with `Apply complete!` and prints the bucket name and ARN
@@ -153,7 +144,7 @@ Destroying is a skill, not an afterthought. Every lab ends with a destroy step, 
 - `terraform state list` shows `aws_s3_bucket.first` and `aws_s3_bucket_versioning.first`
 - `terraform destroy` removes the bucket
 
-## Check your work
+## Before you move on
 
 - [ ] You can explain what `init`, `plan`, `apply`, and `destroy` each do
 - [ ] You read the plan before applying it

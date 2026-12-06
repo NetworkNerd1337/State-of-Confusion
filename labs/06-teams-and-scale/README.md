@@ -1,20 +1,10 @@
 # Lab 06: Teams and Scale
 
-## Objective
+Three skills separate a solo Terraform user from a team: versioning modules so a change can't silently break every caller, renaming resources without destroying them, and repairing state when it breaks. You'll practice that last one on purpose, in a lab, before it happens on a Friday.
 
-Learn the three skills that separate a solo Terraform user from a team: versioning modules so a change cannot silently break every caller, renaming resources without destroying them, and repairing state when it breaks, on purpose, in a lab, before it happens on a Friday.
+You'll pin a module to a git tag and see what a breaking change costs, rename a resource in code with a `moved` block without destroying it in the cloud, and do state surgery with `state rm`, `import`, `state pull` and `state push`, plus the backup habit that makes all of it safe. You finish with a recovery checklist for the day the state file ruins your afternoon.
 
-## What you will learn
-
-- Module versioning: pinning a module to a git tag, and what a breaking change costs
-- `moved` blocks: renaming a resource in code without destroying it in the cloud
-- State surgery: `state rm`, `import`, `state pull` and `state push`, and the backup habit that makes all of it safe
-- The recovery checklist for the day the state file ruins your afternoon
-
-## Prerequisites
-
-- Lab 04 done: remote state, locking, and workspaces
-- Lab 05 done: tests and imports
+Do Lab 04 (remote state, locking, workspaces) and Lab 05 (tests and imports) first.
 
 ## Steps
 
@@ -126,7 +116,7 @@ Print this and keep it near your terminal. It is the whole lab on one card:
 terraform destroy
 ```
 
-## Expected output
+## Sample output
 
 - Renaming the module without a `moved` block proposes destroy and create; with the block, the plan is empty
 - A git-sourced module initialises from the repository at the pinned ref
@@ -134,7 +124,7 @@ terraform destroy
 - `terraform import` restores it and the plan goes empty
 - `terraform destroy` removes the lab
 
-## Check your work
+## Before you move on
 
 - [ ] You can explain why a rename without a `moved` block destroys data
 - [ ] You can say why modules are pinned to tags, never to branches

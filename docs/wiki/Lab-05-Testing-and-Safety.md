@@ -2,11 +2,7 @@
 
 Prove your infrastructure works before it ships: unit tests with `terraform test`, policy scans with Checkov, drift detection against the live mock cloud, importing resources Terraform did not create, and a pipeline that plans on every pull request.
 
-> **Purpose:** a plan nobody reviewed is a change nobody approved.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 hour | Intermediate | [Lab 04: State](Lab-04-State) |
+An hour, intermediate level, after [Lab 04: State](Lab-04-State). A plan nobody reviewed is a change nobody approved.
 
 ## What each check proves
 

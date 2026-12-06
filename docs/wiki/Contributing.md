@@ -2,12 +2,6 @@
 
 How to report a mistake or add a lab.
 
-> **Purpose:** the fastest contribution is a good issue.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 5 minutes | Novice | Nothing |
-
 ## Reporting a mistake
 
 Something wrong, a command that failed, a confusing explanation, or a topic you wish was here? Open an issue on GitHub and include:

@@ -30,4 +30,4 @@ Never paste credentials, tokens, private keys, account names, real public IP add
 
 ## Adding a new lab
 
-Check [ROADMAP.md](ROADMAP.md) first, if the idea is already listed as planned, say so in your issue and build from there. A new lab needs its own directory under `labs/`, a README with objective, prerequisites, steps, expected output, and a "Check your work" section, and it must use the reference cloud unless it says otherwise.
+Check [ROADMAP.md](ROADMAP.md) first, if the idea is already listed as planned, say so in your issue and build from there. A new lab needs its own directory under `labs/`, a README with objective, prerequisites, steps, expected output, and a closing check, and it must use the reference cloud unless it says otherwise.

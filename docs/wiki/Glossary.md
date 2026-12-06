@@ -2,12 +2,6 @@
 
 The words, defined once.
 
-> **Purpose:** one definition each, in plain language.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 10 minutes | Novice | Nothing |
-
 - **Apply**: the Terraform command that makes the API calls to reach the declared state.
 - **Backend**: where Terraform keeps its state. Local means a file; S3 means a bucket.
 - **CIDR**: the notation for an address range, for example `10.20.0.0/16`. The number after the slash is how many bits are fixed: bigger number, smaller range.

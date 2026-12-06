@@ -2,12 +2,6 @@
 
 Failure modes people actually hit in these labs: the symptom, the likely cause, and what to try. If yours isn't here, open an issue; that's how this page grows.
 
-> **Purpose:** the fastest page in the wiki when something is red.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| As needed | Novice | The lab you are stuck in |
-
 ## LocalStack does not start
 
 **Symptom:** `docker run` exits, or the health endpoint never answers.

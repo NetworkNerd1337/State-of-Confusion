@@ -2,11 +2,7 @@
 
 Move Terraform state out of a file on your laptop and into S3, with DynamoDB locking so two people cannot apply at the same time. Then use workspaces to build a second environment from the same directory.
 
-> **Purpose:** state is a team sport; learn the shared version before you need it.
-
-| Time | Level | You need first |
-| --- | --- | --- |
-| 1 hour | Intermediate | [Lab 03: Networking](Lab-03-Networking) |
+An hour, intermediate level, after [Lab 03: Networking](Lab-03-Networking). State is a team sport, and it's better to learn the shared version before you need it.
 
 ## Why local state breaks
 

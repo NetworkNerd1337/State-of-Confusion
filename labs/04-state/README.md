@@ -1,20 +1,10 @@
 # Lab 04: State
 
-## Objective
+Move Terraform state out of a file on your laptop and into S3, with DynamoDB locking so two people can't apply at the same time. Then use workspaces to build a second environment from the same directory.
 
-Move Terraform state out of a file on your laptop and into S3, with DynamoDB locking so two people cannot apply at the same time. Then use workspaces to build a second environment from the same directory.
+Why bother? Local state breaks the moment a second person, or a second machine, shows up. You'll see how the S3 backend and DynamoDB locking work together, migrate state without destroying anything, run one directory as two environments with two state files, and learn what a stuck lock looks like and how to clear it safely.
 
-## What you will learn
-
-- Why local state breaks the moment a second person (or a second machine) appears
-- How the S3 backend and DynamoDB locking work together
-- How to migrate state without destroying anything
-- Workspaces: one directory, two environments, two state files
-- What a stuck lock looks like and how to recover from it safely
-
-## Prerequisites
-
-- Lab 03 done: you can build the VPC module and explain what state is
+Lab 03 should be behind you: you can build the VPC module and explain what state is.
 
 ## The problem with local state
 
@@ -164,7 +154,7 @@ cd ..
 
 Destroy the workspaces first, then the bootstrap resources. If you destroy the bucket while state still lives in it, the state file goes with it, and then Terraform forgets the network exists while the network keeps running.
 
-## Expected output
+## Sample output
 
 - `terraform init -migrate-state` copies the state into `s3://soc-terraform-state/soc/lab04/terraform.tfstate`
 - The local `terraform.tfstate` is gone after migration

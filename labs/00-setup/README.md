@@ -1,19 +1,10 @@
 # Lab 00: Setup
 
-## Objective
+Install the toolchain and prove your machine is ready: Terraform, Docker, the AWS CLI, Git, and a LocalStack account. When you're done, a check script reports 10 green checks and LocalStack answers on your laptop.
 
-Install the toolchain and prove your machine is ready: Terraform, Docker, the AWS CLI, Git, and a LocalStack account. By the end, a check script reports 10 green checks, and LocalStack answers on your laptop.
+You'll see what each tool does and why it's on the list, get a free LocalStack account and auth token (no card, no billing), and start LocalStack and prove it's listening.
 
-## What you will learn
-
-- What each tool in the chain does and why it is there
-- How to get a free LocalStack account and auth token (no card, no billing)
-- How to start LocalStack and prove it is listening
-
-## Prerequisites
-
-- A laptop running Linux, or WSL2 on Windows, or macOS with Docker Desktop
-- About 30 minutes
+You need a laptop running Linux, WSL2 on Windows, or macOS with Docker Desktop. Plan on about 30 minutes.
 
 ## The toolchain
 
@@ -164,7 +155,7 @@ Fix anything it reports as FAIL, then run it again until every check passes.
 - `aws sts get-caller-identity` returns account `000000000000`
 - `check-env.sh` reports 10 passes
 
-## Check your work
+## Verify it
 
 - [ ] Terraform 1.17.2 is installed and on your `PATH`
 - [ ] Docker daemon answers

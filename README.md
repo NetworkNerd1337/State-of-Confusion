@@ -43,7 +43,7 @@ The labs follow one spine; the same cloud, progressively built as code:
 | [06: Teams & Scale](labs/06-teams-and-scale/README.md) | Module versions, moved blocks, state surgery | Growing up without breaking down |
 | [Capstone](labs/capstone/README.md) | Build a full environment, break the state, recover it | Everything, end to end |
 
-Each lab is self-contained: its own README, its own files, and a "Check your work" section so you know when you are done.
+Each lab is self-contained: its own README, its own files, and a closing check so you know when you are done.
 
 ## Prerequisites
 

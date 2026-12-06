@@ -1,22 +1,16 @@
 # Lab 05: Testing and Safety
 
-## Objective
+Prove your infrastructure works before it ships. That means unit tests with `terraform test`, policy scans with Checkov, drift detection against the live mock cloud, importing resources Terraform didn't create, and a pipeline that plans on every pull request.
 
-Prove your infrastructure works before it ships: unit tests with `terraform test`, policy scans with Checkov, drift detection against the live mock cloud, importing resources Terraform did not create, and a pipeline that plans on every pull request.
-
-## What you will learn
+Things you'll learn:
 
 - `terraform test`: unit tests for modules, run against mock providers
-- Checkov: a policy scanner, and how to read its findings instead of fearing them
+- Checkov, a policy scanner, and how to read its findings instead of fearing them
 - Drift: what happens when someone changes the cloud outside Terraform
-- `terraform import`: adopting a resource that already exists
-- Plan-on-PR: the pipeline that reviews infrastructure like code
+- `terraform import`, for adopting a resource that already exists
+- Plan-on-PR, the pipeline that reviews infrastructure like code
 
-## Prerequisites
-
-- Lab 03 done: you can build the VPC module
-- Lab 04 done: you know what remote state and locking are
-- Checkov installed: `pip install checkov==3.4.12` (Python 3.11+, checked in Lab 00)
+Prerequisites: Lab 03 (you can build the VPC module), Lab 04 (you know what remote state and locking are), and Checkov installed with `pip install checkov==3.4.12` (Python 3.11+, checked in Lab 00).
 
 ## Steps
 
@@ -138,7 +132,7 @@ To use it, copy it into your fork and add your LocalStack auth token as a reposi
 - `terraform import` adopts the orphan bucket and the next plan is empty
 - A pull request shows a green plan check from the pipeline
 
-## Check your work
+## Verify it
 
 - [ ] You can explain what `terraform test` proves and what it cannot prove
 - [ ] You ran Checkov, read at least three findings, and decided fix vs. accept for each

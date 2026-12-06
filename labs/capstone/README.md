@@ -1,8 +1,6 @@
 # Capstone: Build it, break it, recover it
 
-## Objective
-
-Build a full environment from scratch with the series' modules (VPC, two S3 buckets, a DynamoDB table, an IAM role) on the remote backend from Lab 04. Then break the state on purpose, twice, and recover it both times. If you can do that calmly, you are ready to run Terraform for a team.
+Build a full environment from scratch with the series' modules (VPC, two S3 buckets, a DynamoDB table, an IAM role) on the remote backend from Lab 04. Then break the state on purpose, twice, and recover it both times. If you can do that calmly, you're ready to run Terraform for a team.
 
 ## What you will need
 
@@ -130,7 +128,7 @@ Destroy the environment first, then the bootstrap. The order matters: the state 
 - After deleting the state object, the plan proposes recreating everything; after restoring the previous version, the plan is empty
 - Everything is destroyed, bootstrap included
 
-## Check your work
+## How to tell you're done
 
 - [ ] You can explain every resource in the capstone in one sentence each
 - [ ] You verified the environment with the AWS CLI, not just Terraform
