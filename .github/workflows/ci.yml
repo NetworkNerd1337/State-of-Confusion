@@ -26,7 +26,7 @@ jobs:
           import glob, sys, yaml
           bad = []
           # The ** glob skips hidden directories, so .github needs its
-          # own pattern — otherwise the workflow files themselves are
+          # own pattern: otherwise the workflow files themselves are
           # never validated.
           patterns = ['**/*.yml', '**/*.yaml',
                       '.github/**/*.yml', '.github/**/*.yaml']
@@ -69,8 +69,8 @@ jobs:
           set -e
           mkdir -p "$TF_PLUGIN_CACHE_DIR"
           # Test files live in a tests/ subdir; terraform test must run
-          # from the lab root that owns them, not from tests/ itself —
-          # from tests/, the module source ../../modules/vpc resolves
+          # from the lab root that owns them, not from tests/ itself.
+          # From tests/, the module source ../../modules/vpc resolves
           # to labs/modules/vpc, which does not exist.
           for testfile in $(find labs modules -name '*.tftest.hcl' -not -path '*/.terraform/*' | sort -u); do
             dir=$(dirname "$testfile")

@@ -1,6 +1,6 @@
 # Tests for the VPC module, run with `terraform test`.
 #
-# These run against mock providers — no LocalStack, no cloud, no state.
+# These run against mock providers; no LocalStack, no cloud, no state.
 # The mock answers API calls with the values below, so the test proves
 # the module's logic (the CIDR math, the subnet counts, the outputs)
 # without proving anything about the cloud. That split matters: unit

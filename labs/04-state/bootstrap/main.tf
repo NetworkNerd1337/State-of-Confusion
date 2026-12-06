@@ -1,4 +1,4 @@
-# Bootstrap — the two resources every other lab's state will live in.
+# Bootstrap: the two resources every other lab's state will live in.
 #
 # Remote state needs a place to live before anything can use it, so the
 # bucket and the lock table are created by this tiny root, with its own

@@ -1,4 +1,4 @@
-# Lab 01 — First Apply
+# Lab 01: First Apply
 
 ## Objective
 
@@ -26,7 +26,7 @@ Terraform is declarative: you describe what you want in `.tf` files, and Terrafo
 | `variables.tf` | The inputs, with a default bucket name |
 | `outputs.tf` | The values Terraform prints when it finishes |
 
-The provider block in `versions.tf` is the only LocalStack-specific part. Everything else — the resource, the variables, the outputs — is identical to what you would write against real AWS. That is the point of the whole series: the Terraform is real, the cloud is a mock.
+The provider block in `versions.tf` is the only LocalStack-specific part. Everything else (the resource, the variables, the outputs) is identical to what you would write against real AWS. That is the point of the whole series: the Terraform is real, the cloud is a mock.
 
 ## Steps
 
@@ -37,7 +37,7 @@ cd labs/01-first-apply
 terraform init
 ```
 
-`init` downloads the AWS provider plugin (hashicorp/aws, version 6.x) into `.terraform/` and locks its version in `.terraform.lock.hcl`. Nothing is created in the cloud yet — `init` only prepares your machine.
+`init` downloads the AWS provider plugin (hashicorp/aws, version 6.x) into `.terraform/` and locks its version in `.terraform.lock.hcl`. Nothing is created in the cloud yet, `init` only prepares your machine.
 
 Example output (abridged):
 
@@ -87,7 +87,7 @@ Read the plan every time. The plan is the contract: if it says something you did
 terraform apply
 ```
 
-Terraform asks for confirmation — type `yes`. It calls the S3 API on LocalStack, creates the bucket, turns on versioning, and writes the results into `terraform.tfstate`.
+Terraform asks for confirmation, type `yes`. It calls the S3 API on LocalStack, creates the bucket, turns on versioning, and writes the results into `terraform.tfstate`.
 
 Example output (abridged):
 
@@ -105,7 +105,7 @@ bucket_arn = "arn:aws:s3:::soc-first-apply"
 bucket_name = "soc-first-apply"
 ```
 
-### 4. Prove the bucket exists — outside Terraform
+### 4. Prove the bucket exists, outside Terraform
 
 Terraform saying so is not proof. Ask the API directly:
 
@@ -128,7 +128,7 @@ terraform state list
 terraform show -json | python3 -m json.tool | head -60
 ```
 
-`terraform.tfstate` is a JSON file in this directory. It records, for each resource, the real ID the cloud assigned and every attribute Terraform read back. Terraform uses it on the next plan to work out what changed — without it, Terraform would try to create the bucket again.
+`terraform.tfstate` is a JSON file in this directory. It records, for each resource, the real ID the cloud assigned and every attribute Terraform read back. Terraform uses it on the next plan to work out what changed, without it, Terraform would try to create the bucket again.
 
 Two rules that matter for the rest of the series:
 
@@ -141,7 +141,7 @@ Two rules that matter for the rest of the series:
 terraform destroy
 ```
 
-Type `yes`. Terraform deletes the bucket and the versioning, and empties the state file. Run `aws --endpoint-url http://localhost:4566 s3 ls` again — the bucket is gone.
+Type `yes`. Terraform deletes the bucket and the versioning, and empties the state file. Run `aws --endpoint-url http://localhost:4566 s3 ls` again; the bucket is gone.
 
 Destroying is a skill, not an afterthought. Every lab ends with a destroy step, and the capstone ends with one too, because a lab that leaves resources behind teaches the wrong habit.
 

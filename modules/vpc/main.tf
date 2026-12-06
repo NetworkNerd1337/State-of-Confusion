@@ -1,14 +1,14 @@
-# VPC module — the reference cloud's network, declared in code.
+# VPC module: the reference cloud's network, declared in code.
 #
 # One VPC, two availability zones, public and private subnets, an internet
 # gateway, and one web security group. The addressing mirrors the Breaking
 # Prod reference network (10.0.0.0/8 family) in a new range, so the CIDR
 # math feels familiar and the code is what is new.
 #
-# Honest limit: in LocalStack these are API records, not a real network.
+# Limit: in LocalStack these are API records, not a real network.
 # The VPC, subnets, and routes exist in state and answer API calls, but
 # LocalStack does not route packets between them. The learning here is the
-# Terraform — the shapes, the references, the outputs — and those transfer
+# Terraform: the shapes, the references, the outputs, and those transfer
 # unchanged to real AWS.
 
 variable "name_prefix" {

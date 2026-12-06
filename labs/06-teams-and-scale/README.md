@@ -1,8 +1,8 @@
-# Lab 06 — Teams and Scale
+# Lab 06: Teams and Scale
 
 ## Objective
 
-Learn the three skills that separate a solo Terraform user from a team: versioning modules so a change cannot silently break every caller, renaming resources without destroying them, and repairing state when it breaks — on purpose, in a lab, before it happens on a Friday.
+Learn the three skills that separate a solo Terraform user from a team: versioning modules so a change cannot silently break every caller, renaming resources without destroying them, and repairing state when it breaks, on purpose, in a lab, before it happens on a Friday.
 
 ## What you will learn
 
@@ -37,7 +37,7 @@ Now rename the module in `main.tf`: change `module "data_bucket"` to `module "ap
 Plan: 2 to add, 0 to change, 2 to destroy.
 ```
 
-Terraform thinks you deleted one bucket and created a different one, because as far as it knows, the name in the code is the identity of the resource. Renaming code renamed the resource. Do not apply this plan — it would delete the bucket and its contents.
+Terraform thinks you deleted one bucket and created a different one, because as far as it knows, the name in the code is the identity of the resource. Renaming code renamed the resource. Do not apply this plan; it would delete the bucket and its contents.
 
 Add a `moved` block to `main.tf` telling Terraform the truth:
 
@@ -57,13 +57,13 @@ Run `terraform plan` again:
 Plan: 0 to add, 0 to change, 0 to destroy.
 ```
 
-The move is recorded in the state, nothing is created or destroyed, and the rename is done. Apply it to record the move, then delete the `moved` block — once the state knows the new address, the block has done its job and keeping it is clutter. (Terraform 1.17 also offers `terraform state mv` for the same job; the block is better because it is reviewed in code, like everything else.)
+The move is recorded in the state, nothing is created or destroyed, and the rename is done. Apply it to record the move, then delete the `moved` block, once the state knows the new address, the block has done its job and keeping it is clutter. (Terraform 1.17 also offers `terraform state mv` for the same job; the block is better because it is reviewed in code, like everything else.)
 
-Revert the rename afterwards, or keep it — either way, the plan is empty and the bucket survived.
+Revert the rename afterwards, or keep it, either way, the plan is empty and the bucket survived.
 
 ### 2. Version a module with a git source
 
-So far every module call has used a relative path: `source = "../../modules/vpc"`. That means every caller gets the module as it is right now, on this branch, at this commit. Change the module and every caller changes with it — including the ones you forgot about.
+So far every module call has used a relative path: `source = "../../modules/vpc"`. That means every caller gets the module as it is right now, on this branch, at this commit. Change the module and every caller changes with it, including the ones you forgot about.
 
 Real teams pin modules to versions. The module lives in a git repository, and the caller names a tag:
 
@@ -74,9 +74,9 @@ module "network" {
 }
 ```
 
-The `?ref=` is the version. `v1.2.0` is a tag; `main` is a branch and moves under you, so never pin a branch in production. A breaking change — a renamed output, a removed variable — ships as a major version, and callers upgrade on their own schedule instead of all at once, at 4pm, by accident.
+The `?ref=` is the version. `v1.2.0` is a tag; `main` is a branch and moves under you, so never pin a branch in production. A breaking change (a renamed output, a removed variable) ships as a major version, and callers upgrade on their own schedule instead of all at once, at 4pm, by accident.
 
-Try it: create a file `versioned.tf` in this directory with the block above, run `terraform init`, and watch Terraform clone the module from GitHub. Then delete `versioned.tf` — the exercise is the point, not the file.
+Try it: create a file `versioned.tf` in this directory with the block above, run `terraform init`, and watch Terraform clone the module from GitHub. Then delete `versioned.tf`; the exercise is the point, not the file.
 
 ### 3. State surgery: break it, then fix it
 
@@ -88,16 +88,16 @@ First, the habit that makes everything else safe: back the state up.
 terraform state pull > state-backup.json
 ```
 
-That file is your way back. If the next three steps go wrong, `terraform state push state-backup.json` restores it — but only if you made the backup before you started breaking things.
+That file is your way back. If the next three steps go wrong, `terraform state push state-backup.json` restores it, but only if you made the backup before you started breaking things.
 
-Now break it. Remove the bucket from the state (not from the cloud — from Terraform's memory of the cloud):
+Now break it. Remove the bucket from the state (not from the cloud, from Terraform's memory of the cloud):
 
 ```bash
 terraform state rm 'module.data_bucket.aws_s3_bucket.this'
 terraform plan
 ```
 
-The plan now proposes creating the bucket again, because Terraform no longer knows it exists. The bucket is still there — check with the AWS CLI — but Terraform has forgotten it. This is exactly the state a teammate causes by running `state rm` carelessly, or a crashed apply leaves behind.
+The plan now proposes creating the bucket again, because Terraform no longer knows it exists. The bucket is still there (check with the AWS CLI) but Terraform has forgotten it. This is exactly the state a teammate causes by running `state rm` carelessly, or a crashed apply leaves behind.
 
 Recover it with an import:
 
@@ -114,8 +114,8 @@ Print this and keep it near your terminal. It is the whole lab on one card:
 
 1. **Stop.** Do not run `apply` until you understand what the state thinks happened.
 2. **Back up.** `terraform state pull > state-backup-$(date +%Y%m%d-%H%M%S).json`.
-3. **Read.** `terraform state list` and `terraform show` — what does Terraform think exists?
-4. **Compare.** Check the cloud directly (AWS CLI, console) — what actually exists?
+3. **Read.** `terraform state list` and `terraform show`; what does Terraform think exists?
+4. **Compare.** Check the cloud directly (AWS CLI, console); what actually exists?
 5. **Repair with the smallest tool:** `moved` for renames, `import` for forgotten resources, `state rm` for resources that should never have been tracked, `force-unlock` only for a lock you know is stale.
 6. **Plan until empty.** The plan is empty when the record matches reality again.
 7. **Never hand-edit the state JSON.** The one time it works is the time it teaches you to do it again, and the second time it corrupts the file.

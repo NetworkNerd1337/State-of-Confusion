@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 ## Objective
 
@@ -20,7 +20,7 @@ Install the toolchain and prove your machine is ready: Terraform, Docker, the AW
 | Tool | What it does here |
 | --- | --- |
 | Terraform 1.17.2 | The CLI that reads your `.tf` files and drives the AWS provider |
-| Docker Engine 24+ | Runs LocalStack — the whole mock cloud is one container |
+| Docker Engine 24+ | Runs LocalStack; the whole mock cloud is one container |
 | LocalStack | Emulates the AWS APIs on `http://localhost:4566` |
 | AWS CLI v2 | Talks to LocalStack exactly like it talks to real AWS |
 | Git | Cloning this repo, branching in later labs |
@@ -59,7 +59,7 @@ Follow the Docker docs for your OS. Then prove the daemon answers:
 docker run hello-world
 ```
 
-If that fails with a permission error on Linux, add your user to the `docker` group and log back in — do not run Docker as root for these labs.
+If that fails with a permission error on Linux, add your user to the `docker` group and log back in, do not run Docker as root for these labs.
 
 ### 3. Install the AWS CLI v2
 
@@ -73,7 +73,7 @@ The labs never point the AWS CLI at real AWS. Every command passes `--endpoint-u
 
 ### 4. Create a free LocalStack account and get your auth token
 
-Since March 2026, LocalStack requires an account to run — even the free plan. Create one at [localstack.cloud](https://localstack.cloud) (no card, no billing) and copy your auth token from the dashboard.
+Since March 2026, LocalStack requires an account to run, even the free plan. Create one at [localstack.cloud](https://localstack.cloud) (no card, no billing) and copy your auth token from the dashboard.
 
 Export it in your shell:
 
@@ -96,7 +96,7 @@ docker run -d --name localstack \
   localstack/localstack:2026.11.1
 ```
 
-The `SERVICES` list keeps startup fast by loading only the services these labs use. The Docker socket mount is required — LocalStack uses it for Lambda and for the EC2 Docker backend on paid plans.
+The `SERVICES` list keeps startup fast by loading only the services these labs use. The Docker socket mount is required. LocalStack uses it for Lambda and for the EC2 Docker backend on paid plans.
 
 Wait for it to be ready, then ask it what it is:
 
@@ -104,7 +104,7 @@ Wait for it to be ready, then ask it what it is:
 curl -s http://localhost:4566/_localstack/health | python3 -m json.tool
 ```
 
-Example output (abridged — the real response lists every service):
+Example output (abridged: the real response lists every service):
 
 ```json
 {
@@ -143,7 +143,7 @@ Example output:
 }
 ```
 
-Account `000000000000` is LocalStack's fake account. If you ever see a real 12-digit account here, stop — you are pointed at real AWS.
+Account `000000000000` is LocalStack's fake account. If you ever see a real 12-digit account here, stop; you are pointed at real AWS.
 
 ### 7. Run the check script
 

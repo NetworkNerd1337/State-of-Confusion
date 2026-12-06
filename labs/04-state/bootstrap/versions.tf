@@ -17,7 +17,7 @@ terraform {
 provider "aws" {
   region = "us-east-1"
 
-  # LocalStack accepts any credentials. These are fake on purpose — they
+  # LocalStack accepts any credentials. These are fake on purpose; they
   # only work because the endpoint below is your laptop, not AWS.
   access_key = "test"
   secret_key = "test"

@@ -1,8 +1,8 @@
-# Lab 02 — the same bucket, twice, from one module.
+# Lab 02: the same bucket, twice, from one module.
 #
 # Lab 01 built a bucket by hand. Here the bucket becomes a module, and
 # this root calls it twice: one bucket for data, one for logs. Same code,
-# different inputs — that is the whole idea of a module.
+# different inputs: that is the whole idea of a module.
 
 module "data_bucket" {
   source = "../../modules/s3-bucket"

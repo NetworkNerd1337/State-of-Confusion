@@ -1,12 +1,12 @@
-# Lab 02 — Variables and Modules
+# Lab 02: Variables and Modules
 
-Turn Lab 01's hand-built bucket into a reusable module, then call it twice — one bucket for data, one for logs — with different inputs.
+Turn Lab 01's hand-built bucket into a reusable module, then call it twice (one bucket for data, one for logs) with different inputs.
 
 > **Purpose:** stop copying code; start calling it.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| 45 minutes | Novice | [Lab 01 — First Apply](Lab-01-First-Apply) |
+| 45 minutes | Novice | [Lab 01: First Apply](Lab-01-First-Apply) |
 
 ## The three kinds of values
 
@@ -18,7 +18,7 @@ Learners mix these up more than anything else in Terraform, so here they are, on
 
 ## Why a module has no provider block
 
-Modules inherit the provider configuration from the root that calls them. That is why every lab root carries its own `versions.tf` and the modules carry none. A module that set its own provider would only ever work against one cloud — the opposite of reusable.
+Modules inherit the provider configuration from the root that calls them. That is why every lab root carries its own `versions.tf` and the modules carry none. A module that set its own provider would only ever work against one cloud; the opposite of reusable.
 
 ## The validation lesson
 
@@ -26,8 +26,8 @@ The lab's `environment` variable only allows `dev`, `staging`, or `prod`. Try `b
 
 ## The renaming lesson
 
-The lab also shows, by accident on purpose, that names from variables are powerful and dangerous: change `environment` from `dev` to `staging` and the plan proposes replacing both buckets, because their names contain the environment. Do not apply that plan. Renaming a bucket destroys the old one and its contents — Lab 06 is where you learn to rename safely.
+The lab also shows, by accident on purpose, that names from variables are powerful and dangerous: change `environment` from `dev` to `staging` and the plan proposes replacing both buckets, because their names contain the environment. Do not apply that plan. Renaming a bucket destroys the old one and its contents. Lab 06 is where you learn to rename safely.
 
 The full steps, with the module call and the validation demo, are in the [lab README](https://github.com/NetworkNerd1337/State-of-Confusion/blob/main/labs/02-variables-and-modules/README.md).
 
-**Next:** [Lab 03 — Networking](Lab-03-Networking)
+**Next:** [Lab 03: Networking](Lab-03-Networking)

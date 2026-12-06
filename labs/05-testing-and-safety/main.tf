@@ -1,4 +1,4 @@
-# Lab 05 — the lab's own little environment, built to be tested.
+# Lab 05: the lab's own little environment, built to be tested.
 #
 # A VPC from the module, a data bucket from the module, and two hardening
 # resources the Checkov step of this lab is about: a public access block
@@ -35,7 +35,7 @@ resource "aws_kms_key" "data" {
   enable_key_rotation     = true
 
   # An explicit policy: without one, AWS applies a default policy that
-  # Checkov cannot see. This is the standard minimal policy — the
+  # Checkov cannot see. This is the standard minimal policy; the
   # account's root user administers the key, and nothing else is granted
   # here. The bucket's encryption configuration grants the use.
   policy = jsonencode({

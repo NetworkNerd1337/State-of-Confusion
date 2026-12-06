@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify.sh — prove the capstone environment exists, outside Terraform.
+# verify.sh, prove the capstone environment exists, outside Terraform.
 #
 # Checks the VPC, both buckets, the DynamoDB table, and the IAM role
 # with the AWS CLI, against LocalStack. Exits non-zero on the first
@@ -35,7 +35,7 @@ check "DynamoDB table exists" aws $ENDPOINT dynamodb describe-table --table-name
 check "IAM role exists" aws $ENDPOINT iam get-role --role-name "$ROLE_NAME"
 
 if [ "$FAIL" -ne 0 ]; then
-  echo "Verification failed — see the FAIL lines above."
+  echo "Verification failed: see the FAIL lines above."
   exit 1
 fi
 echo "Capstone environment verified: VPC, two buckets, table, and role all exist."

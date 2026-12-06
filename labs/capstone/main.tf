@@ -1,4 +1,4 @@
-# Capstone — the full environment, built from the series' modules.
+# Capstone: the full environment, built from the series' modules.
 #
 # VPC + website bucket + data table + app role. Everything in this file
 # was introduced in an earlier lab; the capstone adds nothing new except

@@ -1,8 +1,8 @@
-# Lab 02 — Variables and Modules
+# Lab 02: Variables and Modules
 
 ## Objective
 
-Turn Lab 01's hand-built bucket into a reusable module, then call it twice — one bucket for data, one for logs — with different inputs. Learn variables, outputs, locals, and `.tfvars` files along the way.
+Turn Lab 01's hand-built bucket into a reusable module, then call it twice (one bucket for data, one for logs) with different inputs. Learn variables, outputs, locals, and `.tfvars` files along the way.
 
 ## What you will learn
 
@@ -18,9 +18,9 @@ Turn Lab 01's hand-built bucket into a reusable module, then call it twice — o
 
 ## Why modules
 
-Lab 01's bucket was 20 lines. A real environment has dozens of buckets, and nobody copies those 20 lines dozens of times — copies drift, and drift is how a bucket in prod ends up without versioning while the one in dev has it.
+Lab 01's bucket was 20 lines. A real environment has dozens of buckets, and nobody copies those 20 lines dozens of times, copies drift, and drift is how a bucket in prod ends up without versioning while the one in dev has it.
 
-A module is the same 20 lines, written once, in a directory with declared inputs (`variables.tf`) and declared outputs (`outputs.tf`). The root calls it with different inputs and gets different buckets. The module lives in `modules/s3-bucket/` at the repository root — it is the same bucket Lab 01 built, with the hardcoded name replaced by a `bucket_name` variable.
+A module is the same 20 lines, written once, in a directory with declared inputs (`variables.tf`) and declared outputs (`outputs.tf`). The root calls it with different inputs and gets different buckets. The module lives in `modules/s3-bucket/` at the repository root; it is the same bucket Lab 01 built, with the hardcoded name replaced by a `bucket_name` variable.
 
 ## Steps
 
@@ -32,7 +32,7 @@ Open `modules/s3-bucket/main.tf`. It is Lab 01's `main.tf` with three changes:
 - The tags are merged with `merge()`, so the module always adds `ManagedBy = "terraform"` and the caller adds the rest.
 - It exposes two outputs: `bucket_name` and `bucket_arn`.
 
-The module has no provider block and no `terraform` block. Modules inherit the provider configuration from the root that calls them — that is why every lab root carries its own `versions.tf`.
+The module has no provider block and no `terraform` block. Modules inherit the provider configuration from the root that calls them; that is why every lab root carries its own `versions.tf`.
 
 ### 2. Read this lab's root
 
@@ -56,7 +56,7 @@ module "logs_bucket" {
 }
 ```
 
-The data bucket gets versioning; the logs bucket does not — logs are write-once and versioning them would double the storage for no benefit. Same module, different inputs, different buckets. The `locals` block holds the tags both buckets share, so changing a tag means editing one place.
+The data bucket gets versioning; the logs bucket does not, logs are write-once and versioning them would double the storage for no benefit. Same module, different inputs, different buckets. The `locals` block holds the tags both buckets share, so changing a tag means editing one place.
 
 ### 3. Apply with the default values
 
@@ -67,7 +67,7 @@ terraform plan
 terraform apply
 ```
 
-The plan shows two buckets plus two versioning resources — four resources from about fifteen lines of root code. The outputs print both bucket names.
+The plan shows two buckets plus two versioning resources, four resources from about fifteen lines of root code. The outputs print both bucket names.
 
 ### 4. Change a value without touching the code
 
@@ -77,7 +77,7 @@ Variables are inputs, and inputs can come from outside the `.tf` files. This dir
 terraform plan -var='environment=staging'
 ```
 
-The plan now wants to replace both buckets — the names contain the environment, so changing it renames them. That is correct behaviour, and it is also a lesson: **names that come from variables make renaming cheap to cause and expensive to notice**. Do not apply this plan. Press `n` at the confirmation, or run `terraform plan -destroy` thinking first — renaming a bucket destroys the old one and its contents.
+The plan now wants to replace both buckets; the names contain the environment, so changing it renames them. That is correct behaviour, and it is also a lesson: **names that come from variables make renaming cheap to cause and expensive to notice**. Do not apply this plan. Press `n` at the confirmation, or run `terraform plan -destroy` thinking first, renaming a bucket destroys the old one and its contents.
 
 Then try the validation block. It only allows `dev`, `staging`, or `prod`:
 

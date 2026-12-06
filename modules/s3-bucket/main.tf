@@ -1,4 +1,4 @@
-# S3 bucket module — one versioned bucket, nothing else.
+# S3 bucket module: one versioned bucket, nothing else.
 #
 # Used by Lab 02 (twice, to show reuse) and the capstone. Lab 01 builds
 # the same bucket by hand first, so you can see what the module is hiding.

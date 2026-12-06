@@ -1,4 +1,4 @@
-# Lab 04 — State
+# Lab 04: State
 
 ## Objective
 
@@ -22,7 +22,7 @@ So far, `terraform.tfstate` has lived in the lab directory. That works for one p
 
 - A teammate cannot see your state, so their Terraform thinks nothing exists and tries to create a second copy of everything.
 - Two applies at once overwrite each other's state, and the loser deletes resources the winner created.
-- If the laptop dies, the state dies with it, and Terraform forgets the cloud exists — the resources keep running, unmanaged, and the next apply tries to build duplicates.
+- If the laptop dies, the state dies with it, and Terraform forgets the cloud exists; the resources keep running, unmanaged, and the next apply tries to build duplicates.
 
 Remote state fixes all three: one copy, in S3, locked by DynamoDB while anyone is writing to it, versioned so a bad write can be undone.
 
@@ -82,7 +82,7 @@ Then migrate:
 terraform init -migrate-state
 ```
 
-Terraform asks whether to copy the existing state to the new backend. Answer `yes`. It uploads `terraform.tfstate` into the bucket under `soc/lab04/terraform.tfstate` and deletes the local copy. Nothing in the cloud changes — the same nine resources, now tracked from S3.
+Terraform asks whether to copy the existing state to the new backend. Answer `yes`. It uploads `terraform.tfstate` into the bucket under `soc/lab04/terraform.tfstate` and deletes the local copy. Nothing in the cloud changes; the same nine resources, now tracked from S3.
 
 ### 4. Prove the state lives in S3
 
@@ -123,7 +123,7 @@ Error acquiring the state lock
 Error message: ConditionalCheckFailedException: The conditional request failed
 ```
 
-That is the lock doing its job: DynamoDB holds one lock item per state file, and the second writer waits instead of clobbering the first. If the apply in terminal 1 finishes before you run the plan, run it again with `-replace` — the point is to see the lock, not to race it perfectly.
+That is the lock doing its job: DynamoDB holds one lock item per state file, and the second writer waits instead of clobbering the first. If the apply in terminal 1 finishes before you run the plan, run it again with `-replace`; the point is to see the lock, not to race it perfectly.
 
 ### 6. Recover a stuck lock (safely)
 
@@ -135,7 +135,7 @@ terraform force-unlock <LOCK-ID>
 
 Terraform prints the lock ID in the error. Two rules, both load-bearing:
 
-- **Only force-unlock a lock you know is stale** — a killed process, a crashed laptop. Never force-unlock a lock held by an apply that is still running; two writers to one state file is how resources get deleted twice.
+- **Only force-unlock a lock you know is stale**: a killed process, a crashed laptop. Never force-unlock a lock held by an apply that is still running; two writers to one state file is how resources get deleted twice.
 - **Say the lock ID out loud first.** If the ID does not match the one in your error, stop.
 
 ### 7. Workspaces: a second environment from the same directory
@@ -148,7 +148,7 @@ terraform apply
 
 The workspace name becomes part of the state key (`env:/prod/soc/lab04/terraform.tfstate`) and part of the resource names (`soc-prod-vpc`). Same directory, same code, a second network. Switch back with `terraform workspace select default`.
 
-Workspaces are the simple answer to "dev and prod". The fuller answer — separate roots per environment, which Lab 06 and the capstone use — comes later. Workspaces are fine until the environments stop being identical, and then they are not.
+Workspaces are the simple answer to "dev and prod". The fuller answer (separate roots per environment, which Lab 06 and the capstone use) comes later. Workspaces are fine until the environments stop being identical, and then they are not.
 
 ### 8. Destroy (both workspaces)
 
@@ -162,7 +162,7 @@ terraform destroy
 cd ..
 ```
 
-Destroy the workspaces first, then the bootstrap resources. If you destroy the bucket while state still lives in it, the state file goes with it — and then Terraform forgets the network exists while the network keeps running.
+Destroy the workspaces first, then the bootstrap resources. If you destroy the bucket while state still lives in it, the state file goes with it, and then Terraform forgets the network exists while the network keeps running.
 
 ## Expected output
 

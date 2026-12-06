@@ -1,4 +1,4 @@
-# Lab 04 — the same network as Lab 03, but its state lives in S3.
+# Lab 04: the same network as Lab 03, but its state lives in S3.
 #
 # The only difference from Lab 03 is where the state goes. The network
 # is identical; the safety is not. The name prefix comes from the

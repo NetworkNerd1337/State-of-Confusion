@@ -1,1 +1,0 @@
-{"Modules":[{"Key":"","Source":"","Dir":"."},{"Key":"data_bucket","Source":"../../modules/s3-bucket","Dir":"../../modules/s3-bucket"},{"Key":"logs_bucket","Source":"../../modules/s3-bucket","Dir":"../../modules/s3-bucket"}]}

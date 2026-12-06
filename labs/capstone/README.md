@@ -1,8 +1,8 @@
-# Capstone — Build it, break it, recover it
+# Capstone: Build it, break it, recover it
 
 ## Objective
 
-Build a full environment from scratch with the series' modules — VPC, two S3 buckets, a DynamoDB table, an IAM role — on the remote backend from Lab 04. Then break the state on purpose, twice, and recover it both times. If you can do that calmly, you are ready to run Terraform for a team.
+Build a full environment from scratch with the series' modules (VPC, two S3 buckets, a DynamoDB table, an IAM role) on the remote backend from Lab 04. Then break the state on purpose, twice, and recover it both times. If you can do that calmly, you are ready to run Terraform for a team.
 
 ## What you will need
 
@@ -12,7 +12,7 @@ Build a full environment from scratch with the series' modules — VPC, two S3 b
 
 ### 1. Build the environment
 
-The bootstrap from Lab 04 must exist first — the state bucket and lock table. If you destroyed them at the end of Lab 04, re-apply the bootstrap:
+The bootstrap from Lab 04 must exist first; the state bucket and lock table. If you destroyed them at the end of Lab 04, re-apply the bootstrap:
 
 ```bash
 cd ../04-state/bootstrap
@@ -29,12 +29,12 @@ terraform plan
 terraform apply
 ```
 
-The plan shows the VPC module's ten resources, two buckets with versioning, a DynamoDB table, an IAM role, and its policy — seventeen resources, one root, no new syntax.
+The plan shows the VPC module's ten resources, two buckets with versioning, a DynamoDB table, an IAM role, and its policy, seventeen resources, one root, no new syntax.
 
 Two new pieces worth reading before you apply:
 
-- **`aws_dynamodb_table`** — pay-per-request, so there is no capacity to size and no bill to watch. The hash key is `id`, a string. That is the whole data model for this lab's fictional app.
-- **`aws_iam_role` and `aws_iam_role_policy`** — the role can be assumed by EC2, and the policy lets it read the two buckets and nothing else. Least privilege, written down: `s3:GetObject` and `s3:ListBucket`, on exactly these two buckets. The policy is built with `jsonencode`, so Terraform checks the structure before the API ever sees it.
+- **`aws_dynamodb_table`**: pay-per-request, so there is no capacity to size and no bill to watch. The hash key is `id`, a string. That is the whole data model for this lab's fictional app.
+- **`aws_iam_role` and `aws_iam_role_policy`**: the role can be assumed by EC2, and the policy lets it read the two buckets and nothing else. Least privilege, written down: `s3:GetObject` and `s3:ListBucket`, on exactly these two buckets. The policy is built with `jsonencode`, so Terraform checks the structure before the API ever sees it.
 
 ### 2. Verify it outside Terraform
 
@@ -57,7 +57,7 @@ Capstone environment verified: VPC, two buckets, table, and role all exist.
 
 ### 3. Break one: forget the table
 
-Back the state up first — always:
+Back the state up first, always:
 
 ```bash
 terraform state pull > state-backup.json
@@ -70,7 +70,7 @@ terraform state rm 'aws_dynamodb_table.app_data'
 terraform plan
 ```
 
-The plan proposes creating the table again. The table still exists — check with the AWS CLI — but Terraform has forgotten it. Recover it the way Lab 06 taught you:
+The plan proposes creating the table again. The table still exists (check with the AWS CLI) but Terraform has forgotten it. Recover it the way Lab 06 taught you:
 
 ```bash
 terraform import 'aws_dynamodb_table.app_data' soc-dev-app-data
@@ -81,7 +81,7 @@ Empty plan. The table was never touched; only the record was removed and restore
 
 ### 4. Break two: lose the whole state file
 
-This one uses the versioning on the state bucket from Lab 04. Delete the local copy of nothing — the state lives in S3 now, so instead, simulate the disaster: delete the state object from the bucket.
+This one uses the versioning on the state bucket from Lab 04. Delete the local copy of nothing; the state lives in S3 now, so instead, simulate the disaster: delete the state object from the bucket.
 
 ```bash
 aws --endpoint-url http://localhost:4566 s3api delete-object \
@@ -89,7 +89,7 @@ aws --endpoint-url http://localhost:4566 s3api delete-object \
 terraform plan
 ```
 
-Terraform reports no state file and proposes creating all seventeen resources again — while all seventeen already exist. This is the nightmare scenario, and the recovery is one command, because the bucket is versioned:
+Terraform reports no state file and proposes creating all seventeen resources again, while all seventeen already exist. This is the nightmare scenario, and the recovery is one command, because the bucket is versioned:
 
 ```bash
 aws --endpoint-url http://localhost:4566 s3api list-object-versions \
@@ -97,7 +97,7 @@ aws --endpoint-url http://localhost:4566 s3api list-object-versions \
   --query 'Versions[].[VersionId,IsLatest]' --output text
 ```
 
-Take the `VersionId` where `IsLatest` is `false` — the version from before your delete — and restore it:
+Take the `VersionId` where `IsLatest` is `false` (the version from before your delete) and restore it:
 
 ```bash
 aws --endpoint-url http://localhost:4566 s3api get-object \
@@ -109,7 +109,7 @@ aws --endpoint-url http://localhost:4566 s3api put-object \
 terraform plan
 ```
 
-Empty plan. The state is back, the environment never noticed, and the whole incident took two minutes — because the bucket had versioning on, which is exactly why Lab 04 turned it on.
+Empty plan. The state is back, the environment never noticed, and the whole incident took two minutes, because the bucket had versioning on, which is exactly why Lab 04 turned it on.
 
 ### 5. Destroy everything, in order
 

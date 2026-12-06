@@ -1,4 +1,4 @@
-# Lab 01 — one bucket, created by Terraform.
+# Lab 01: one bucket, created by Terraform.
 #
 # This is the smallest useful thing Terraform can do: one resource, one
 # provider, one state file. Everything after this lab is the same shape,

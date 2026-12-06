@@ -1,5 +1,5 @@
 variable "bucket_name" {
-  description = "Name of the bucket to create. On real AWS bucket names are globally unique — two accounts cannot own the same name. In LocalStack any name works, but keep the habit."
+  description = "Name of the bucket to create. On real AWS bucket names are globally unique, two accounts cannot own the same name. In LocalStack any name works, but keep the habit."
   type        = string
   default     = "soc-first-apply"
 

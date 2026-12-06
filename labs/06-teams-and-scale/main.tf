@@ -1,8 +1,8 @@
-# Lab 06 — the lab's environment, built to be renamed and repaired.
+# Lab 06: the lab's environment, built to be renamed and repaired.
 #
 # A VPC and a data bucket, same as Lab 05 without the hardening
 # resources. The exercises in the README rename the bucket module, break
-# the state on purpose, and recover it — so this root is deliberately
+# the state on purpose, and recover it, so this root is deliberately
 # small: fewer resources, clearer surgery.
 
 module "network" {

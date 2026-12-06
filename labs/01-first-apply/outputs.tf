@@ -4,6 +4,6 @@ output "bucket_name" {
 }
 
 output "bucket_arn" {
-  description = "The ARN of the bucket — the form other resources use to refer to it."
+  description = "The ARN of the bucket; the form other resources use to refer to it."
   value       = aws_s3_bucket.first.arn
 }
