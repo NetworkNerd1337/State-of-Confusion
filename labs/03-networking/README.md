@@ -1,6 +1,6 @@
 # Lab 03: Networking
 
-Build the reference cloud's network with one module call: a VPC, two availability zones, public and private subnets, an internet gateway and a security group. If you did Breaking Prod the addressing will look familiar. The difference is that this time it's declared in code.
+Build the reference cloud's network with one module call: a VPC, two availability zones, public and private subnets, an internet gateway and a security group. The addressing is ordinary CIDR math, and this time the whole network is declared in code.
 
 You'll pin down what a VPC, a subnet, a route table and a security group actually are, how CIDR blocks carve a network into pieces, and how `for_each` turns one resource block into many resources. You'll also hit the limit of a mock cloud: what LocalStack emulates and what it only records.
 
@@ -19,7 +19,7 @@ You should be able to call a module and explain its inputs and outputs (Lab 02).
 
 Two availability zones is not decoration: a real service runs in both, so losing one zone is an incident, not an outage. The private subnets are where databases and application servers live; nothing in them is reachable from the internet, and that is the point.
 
-If you did Breaking Prod, compare this table with the FRR reference network: `10.0.12.0/30` between routers there, `10.20.1.0/24` for a subnet here. Same CIDR math, different scale. A `/24` holds 256 addresses; a `/30` holds 4. The VPC's `/16` holds 256 `/24`s, and this lab uses four of them.
+A `/24` holds 256 addresses; a `/30` holds 4. The VPC's `/16` holds 256 `/24`s, and this lab uses four of them. Same CIDR math you'd use on any small network, just at a different scale.
 
 ## Steps
 

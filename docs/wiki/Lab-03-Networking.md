@@ -2,7 +2,7 @@
 
 Build the reference cloud's network with one module call: a VPC, two availability zones, public and private subnets, an internet gateway, and a security group.
 
-About 45 minutes, novice level, after [Lab 02: Variables and Modules](Lab-02-Variables-and-Modules). It's the network you know from Breaking Prod, declared in code.
+About 45 minutes, novice level, after [Lab 02: Variables and Modules](Lab-02-Variables-and-Modules). It's a small VPC declared in code: subnets, a gateway, a security group.
 
 ## The network
 
@@ -16,7 +16,7 @@ About 45 minutes, novice level, after [Lab 02: Variables and Modules](Lab-02-Var
 
 Two availability zones is not decoration: a real service runs in both, so losing one zone is an incident, not an outage. Private subnets hold databases and application servers; nothing in them is reachable from the internet, and that is the point.
 
-If you did Breaking Prod, compare this with the FRR reference network: `10.0.12.0/30` between routers there, `10.20.1.0/24` for a subnet here. Same CIDR math, different scale.
+A `/24` holds 256 addresses; a `/30` holds 4. The VPC's `/16` holds 256 `/24`s. Same CIDR math you'd use on any small network, just at a different scale.
 
 ## The three ideas in the module
 
